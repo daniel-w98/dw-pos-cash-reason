@@ -4,15 +4,17 @@
         <field name="name">dnw.pos.cash.reason.list</field>
         <field name="model">dnw.pos.cash.reason</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="direction"/>
                 <field name="account_id"/>
+                <!-- The account domain needs the company also with one company. -->
+                <field name="company_id" column_invisible="1"/>
                 <field name="config_ids" widget="many2many_tags"/>
                 <field name="note_required"/>
                 <field name="company_id" groups="base.group_multi_company"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -25,6 +27,8 @@
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
                             invisible="active"/>
                     <field name="active" invisible="1"/>
+                    <!-- The account domain needs the company also with one company. -->
+                    <field name="company_id" invisible="1"/>
                     <group>
                         <group>
                             <field name="name" placeholder="e.g. Bank drop"/>
@@ -60,7 +64,7 @@
     <record id="dnw_pos_cash_reason_action" model="ir.actions.act_window">
         <field name="name">Cash Reasons</field>
         <field name="res_model">dnw.pos.cash.reason</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
     </record>
 
     <menuitem id="dnw_pos_cash_reason_menu"

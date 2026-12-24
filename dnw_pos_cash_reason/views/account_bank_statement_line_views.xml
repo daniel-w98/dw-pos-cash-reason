@@ -7,7 +7,7 @@
         <field name="model">account.bank.statement.line</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0">
+            <tree create="0" edit="0" delete="0">
                 <field name="date"/>
                 <field name="dnw_pos_config_id"/>
                 <field name="pos_session_id"/>
@@ -16,7 +16,7 @@
                 <field name="payment_ref" string="Label"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="amount" sum="Total"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -47,7 +47,7 @@
                 <filter string="Cash Out" name="cash_out" domain="[('amount', '&lt;', 0)]"/>
                 <separator/>
                 <filter string="Date" name="date" date="date"/>
-                <group>
+                <group expand="0" string="Group By">
                     <filter string="Reason" name="group_reason"
                             context="{'group_by': 'dnw_cash_reason_id'}"/>
                     <filter string="Shop" name="group_shop"
@@ -63,12 +63,12 @@
     <record id="dnw_cash_move_action" model="ir.actions.act_window">
         <field name="name">Cash In and Out</field>
         <field name="res_model">account.bank.statement.line</field>
-        <field name="view_mode">list,pivot</field>
+        <field name="view_mode">tree,pivot</field>
         <field name="domain">[('dnw_is_cash_move', '=', True)]</field>
         <field name="search_view_id" ref="dnw_cash_move_view_search"/>
         <field name="view_ids" eval="[
             Command.clear(),
-            Command.create({'view_mode': 'list', 'view_id': ref('dnw_cash_move_view_list')}),
+            Command.create({'view_mode': 'tree', 'view_id': ref('dnw_cash_move_view_list')}),
             Command.create({'view_mode': 'pivot', 'view_id': ref('dnw_cash_move_view_pivot')}),
         ]"/>
     </record>

@@ -15,14 +15,30 @@ class AccountBankStatementLine(models.Model):
     dnw_cashier_name = fields.Char(
         string="Cashier", compute='_compute_dnw_cashier_name', store=True)
 
-    # employee_id exists only when pos_hr is installed.
-    @api.depends(lambda self: ['dnw_is_cash_move', 'create_uid']
-                 + (['employee_id'] if 'employee_id' in self._fields else []))
+    @api.depends('dnw_is_cash_move', 'create_uid')
     def _compute_dnw_cashier_name(self):
-        """The employee if one is stored on the move, else the user."""
+        """The user who recorded the move. Odoo 17 does not store the employee."""
         for line in self:
-            if not line.dnw_is_cash_move:
-                line.dnw_cashier_name = False
-                continue
-            employee = 'employee_id' in line._fields and line.employee_id
-            line.dnw_cashier_name = employee.name if employee else line.create_uid.name
+            line.dnw_cashier_name = line.dnw_is_cash_move and line.create_uid.name
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Mark the moves of the Cash In/Out window and book them to the reason."""
+        # The key is set by pos.session.try_cash_in_out only.
+        if 'dnw_cash_move_reason_id' in self.env.context:
+            reason_id = self.env.context['dnw_cash_move_reason_id']
+            for vals in vals_list:
+                self._dnw_set_cash_move_vals(vals, reason_id)
+        return super().create(vals_list)
+
+    def _dnw_set_cash_move_vals(self, vals, reason_id):
+        """Add the reason, and its account if the reason may be used for this move."""
+        vals['dnw_is_cash_move'] = True
+        if not reason_id:
+            return
+        session = self.env['pos.session'].browse(vals['pos_session_id'])
+        reason = self.env['dnw.pos.cash.reason'].sudo().browse(reason_id).exists()
+        if reason and reason.company_id == session.company_id:
+            vals['dnw_cash_reason_id'] = reason.id
+            if reason._dnw_can_book(session.config_id, 'in' if vals['amount'] > 0 else 'out'):
+                vals['counterpart_account_id'] = reason.account_id.id

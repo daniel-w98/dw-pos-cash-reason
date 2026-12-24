@@ -1,4 +1,4 @@
-# POS Cash Reasons for Odoo 19
+# POS Cash Reasons for Odoo 17
 
 The person at the till takes money out to bring it to the bank or to pay for parking. Odoo stores a free text and books the money to the suspense account. Your accountant sorts it by hand later. With this module they pick a reason, and Odoo books the money to the account of that reason. Free and open source.
 
@@ -14,7 +14,7 @@ Without a reason, or with a reason that has no account, the money goes to the su
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `17.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **POS Cash Reasons** and press **Activate**.
 
@@ -22,8 +22,8 @@ It needs Point of Sale only. Try new modules on a copy of your database first.
 
 ## Good to know
 
-- It is for Odoo 19 only, Community and Enterprise.
-- Who may record cash moves does not change: a POS administrator, or a user with Invoicing rights.
+- This version is for Odoo 17, Community and Enterprise.
+- Who may record cash moves does not change: in Odoo 17 only a user with Invoicing rights.
 - Moves recorded before the installation are not in the report.
 - Known limits are in the [module README](dnw_pos_cash_reason/README.md).
 

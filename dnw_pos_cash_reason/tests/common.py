@@ -7,9 +7,9 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 class DnwCashReasonCommon(AccountTestInvoicingCommon):
 
     @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.env.user.group_ids += cls.env.ref('point_of_sale.group_pos_manager')
+    def setUpClass(cls, chart_template_ref=None):
+        super().setUpClass(chart_template_ref=chart_template_ref)
+        cls.env.user.groups_id += cls.env.ref('point_of_sale.group_pos_manager')
         cls.company = cls.company_data['company']
         cls.cash_journal = cls.env['account.journal'].create({
             'name': 'Till Cash', 'type': 'cash', 'code': 'TILL',
@@ -34,6 +34,10 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
 
         cls.manager = new_test_user(
             cls.env, login='dnw_manager', groups='base.group_user,point_of_sale.group_pos_manager')
+        # Odoo 17 records cash moves only for users with Invoicing rights.
+        cls.recorder = new_test_user(
+            cls.env, login='dnw_recorder', groups='base.group_user,'
+            'point_of_sale.group_pos_manager,account.group_account_invoice')
         cls.cashier = new_test_user(
             cls.env, login='dnw_cashier', groups='base.group_user,point_of_sale.group_pos_user')
 
@@ -47,10 +51,11 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
         return cls.env['dnw.pos.cash.reason'].create({
             'name': name, 'direction': direction, 'account_id': account.id, **vals})
 
-    def _open_session(self, opening=500.0):
+    def _open_session(self, opening=0.0):
+        # An opening amount is booked as a difference line in Odoo 17.
         self.config.with_user(self.manager).open_ui()
         session = self.config.current_session_id
-        session.set_opening_control(opening, '')
+        session.set_cashbox_pos(opening, '')
         return session
 
     def _move(self, session, move_type, amount, reason=None, note='', user=None,
@@ -60,8 +65,8 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
         if reason is not None:
             extras.update(dnw_reason_id=reason.id, dnw_reason_name=name, dnw_note=note)
         before = session.sudo().statement_line_ids
-        session.with_user(user or self.manager).try_cash_in_out(
-            move_type, amount, note, (user or self.manager).partner_id.id, extras)
+        session.with_user(user or self.recorder).try_cash_in_out(
+            move_type, amount, note, extras)
         return session.sudo().statement_line_ids - before
 
     def _counterpart(self, line):

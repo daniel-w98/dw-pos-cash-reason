@@ -15,6 +15,9 @@
         <xpath expr="//label[@for='reason']" position="replace">
             <label for="reason" t-esc="dnwNoteLabel"/>
         </xpath>
+        <xpath expr="//button[hasclass('confirm')]" position="attributes">
+            <attribute name="t-att-disabled">!dnwIsValidCashMove()</attribute>
+        </xpath>
     </t>
 
 </templates>

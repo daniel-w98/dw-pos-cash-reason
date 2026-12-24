@@ -1,12 +1,16 @@
-import { CashMovePopup } from "@point_of_sale/app/components/popups/cash_move_popup/cash_move_popup";
-import { DataServiceOptions } from "@point_of_sale/app/models/data_service_options";
-import { _t } from "@web/core/l10n/translation";
-import { patch } from "@web/core/utils/patch";
+/** @odoo-module */
 
-// Let the till remove archived reasons from its cache.
-patch(DataServiceOptions.prototype, {
-    get cleanupModels() {
-        return [...super.cleanupModels, "dnw.pos.cash.reason"];
+import { CashMovePopup } from "@point_of_sale/app/navbar/cash_move_popup/cash_move_popup";
+import { PosStore } from "@point_of_sale/app/store/pos_store";
+import { _t } from "@web/core/l10n/translation";
+import { roundDecimals } from "@web/core/utils/numbers";
+import { patch } from "@web/core/utils/patch";
+import { parseFloat } from "@web/views/fields/parsers";
+
+patch(PosStore.prototype, {
+    async _processData(loadedData) {
+        await super._processData(...arguments);
+        this.dnwCashReasons = loadedData["dnw.pos.cash.reason"];
     },
 });
 
@@ -14,11 +18,22 @@ patch(CashMovePopup.prototype, {
     setup() {
         super.setup(...arguments);
         this.state.dnwReasonId = false;
+        // confirm() builds the values for the server inside its own code, so
+        // the reason is added to them where this window calls the server.
+        const orm = this.orm;
+        this.orm = {
+            call: (model, method, args, kwargs) => {
+                if (method === "try_cash_in_out" && this.dnwSent) {
+                    args[4] = { ...args[4], ...this.dnwSent };
+                }
+                return orm.call(model, method, args, kwargs);
+            },
+        };
     },
 
     /** The reasons that fit the chosen direction. None: the window works as in standard Odoo. */
     get dnwReasons() {
-        return (this.pos.models["dnw.pos.cash.reason"]?.getAll() || [])
+        return (this.pos.dnwCashReasons || [])
             .filter((reason) => ["both", this.state.type].includes(reason.direction))
             .sort((a, b) => a.sequence - b.sequence || a.id - b.id);
     },
@@ -43,45 +58,39 @@ patch(CashMovePopup.prototype, {
         return super.onClickButton(...arguments);
     },
 
-    isValidCashMove() {
+    /** Tell if Confirm may be pressed. */
+    dnwIsValidCashMove() {
+        if (!this.env.utils.isValidFloat(this.state.amount)) {
+            return false;
+        }
         const reason = this.dnwReason;
         if (reason) {
+            const decimals = this.pos.currency.decimal_places;
             return (
-                this.env.utils.isValidFloat(this.state.amount) &&
-                this.pos.currency.round(this.env.utils.parseValidFloat(this.state.amount)) > 0 &&
+                roundDecimals(parseFloat(this.state.amount) || 0, decimals) > 0 &&
                 (!reason.note_required || this.state.reason.trim() !== "")
             );
         }
-        if (this.dnwReasons.length && !this.pos.config.dnw_allow_free_reason) {
-            return false;
-        }
-        return super.isValidCashMove(...arguments);
+        return !this.dnwReasons.length || this.pos.config.dnw_allow_free_reason;
     },
 
     async confirm() {
-        const reason = this.dnwReason;
-        if (this.dnwReasons.length && !this.isValidCashMove()) {
+        // The Enter key calls this too, so check again here.
+        if (this.dnwReasons.length && !this.dnwIsValidCashMove()) {
             return;
         }
+        const reason = this.dnwReason;
         if (!reason) {
             return super.confirm(...arguments);
         }
         const note = this.state.reason.trim();
         this.dnwSent = { dnw_reason_id: reason.id, dnw_reason_name: reason.name, dnw_note: note };
-        // Odoo reads the text and builds the payload before its first await. It
+        // Odoo reads the text and calls the server before its first await. It
         // gets "Reason: note" for the receipt, then the window gets the note back.
         this.state.reason = note ? `${reason.name}: ${note}` : reason.name;
         const done = super.confirm(...arguments);
         this.state.reason = note;
         this.dnwSent = null;
         return done;
-    },
-
-    _prepareTryCashInOutPayload() {
-        const result = super._prepareTryCashInOutPayload(...arguments);
-        if (this.dnwSent) {
-            result[result.length - 1] = { ...result[result.length - 1], ...this.dnwSent };
-        }
-        return result;
     },
 });

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 20:40+0000\n"
-"PO-Revision-Date: 2026-12-24 20:40+0000\n"
+"POT-Creation-Date: 2026-12-24 23:36+0000\n"
+"PO-Revision-Date: 2026-12-24 23:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,6 +23,7 @@ msgstr ""
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "Account %(account)s cannot be used on a cash reason: %(error)s"
 msgstr ""
 
@@ -136,20 +137,17 @@ msgid "Direction"
 msgstr ""
 
 #. module: dnw_pos_cash_reason
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__display_name
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_config__display_name
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_session__display_name
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: dnw_pos_cash_reason
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__id
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
 #: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__id
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_config__id
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_session__id
-#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_res_config_settings__id
 msgid "ID"
 msgstr ""
 
@@ -182,12 +180,14 @@ msgstr ""
 #. module: dnw_pos_cash_reason
 #. odoo-javascript
 #: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
+#, python-format
 msgid "Note (optional)"
 msgstr ""
 
 #. module: dnw_pos_cash_reason
 #. odoo-javascript
 #: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
+#, python-format
 msgid "Note (required)"
 msgstr ""
 
@@ -199,6 +199,7 @@ msgstr ""
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "Only users with Invoicing rights can set the account of a cash reason."
 msgstr ""
 
@@ -221,6 +222,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
 #: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+#, python-format
 msgid "Reason"
 msgstr ""
 
@@ -243,6 +245,7 @@ msgstr ""
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/pos_session.py:0
+#, python-format
 msgid "The amount must be more than zero."
 msgstr ""
 
@@ -266,29 +269,34 @@ msgstr ""
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "it belongs to another company."
 msgstr ""
 
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "it is a suspense account."
 msgstr ""
 
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
-msgid "it is archived."
+#, python-format
+msgid "it is deprecated."
 msgstr ""
 
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "it uses another currency."
 msgstr ""
 
 #. module: dnw_pos_cash_reason
 #. odoo-python
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+#, python-format
 msgid "use an expense, income, equity or reconcilable current asset account."
 msgstr ""

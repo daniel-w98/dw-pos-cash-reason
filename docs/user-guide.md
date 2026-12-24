@@ -1,6 +1,6 @@
 # POS Cash Reasons: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 17, Community and Enterprise. Free, LGPL-3.
 
 The person at the till picks why money goes in or out. Odoo books it to the account of that reason. The examples use the demo shop **Harbor Shop**.
 
@@ -24,13 +24,13 @@ Good examples:
 
 Only a user with Invoicing rights and POS administrator rights can set the account. A reason without an account still works at the till, but the money goes to the suspense account.
 
-If everybody must pick a reason, open **Point of Sale > Configuration > Settings**, choose the shop and untick **Cash moves without reason**.
+If everybody must pick a reason, open **Point of Sale > Configuration > Settings**, choose the shop and untick **Cash moves without reason**. This menu needs Settings rights (system administrator).
 
-Keep the list short. After you change reasons or this setting, press **Reload Data** in the menu of an open till. Reloading the browser page is not enough. **Reload Data** deletes unsaved orders, so finish them first. To stop using a reason, archive it.
+Keep the list short. After you change reasons or this setting, reload the browser page of an open till. To stop using a reason, archive it.
 
 ## For the person at the till
 
-You need the same rights as in standard Odoo: POS administrator, or Invoicing. With employee logins the employee also needs the manager role. Without these rights you do not see **Cash In/Out**.
+You need the same rights as in standard Odoo 17: Invoicing. A POS administrator without Invoicing rights is not enough. With employee logins the employee also needs the manager role. Without these rights you do not see **Cash In/Out**.
 
 1. Open the till menu and press **Cash In/Out**.
 2. Choose **Cash In** or **Cash Out**.
@@ -90,4 +90,6 @@ In the demo day the moves are: Bank drop -60, Parking and fuel -35, Change money
 
 **Why is an old move missing in the report?** Only moves recorded after the installation are listed.
 
-**What if the till is offline?** The move is sent later. It is not refused because of its reason.
+**What if the till is offline?** The move is not recorded and Odoo shows an offline message. When the connection is back, look in **Cash In and Out** first, then enter the move again if it is missing.
+
+**Who is the cashier in the report?** The Odoo user who was logged in, also with employee logins.

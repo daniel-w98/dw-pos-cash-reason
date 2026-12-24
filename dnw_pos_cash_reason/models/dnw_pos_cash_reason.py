@@ -1,11 +1,10 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
-from odoo.fields import Domain
 
 # Account types a reason may book to. A current asset is allowed only when it
 # can be reconciled (a transfer account).
 ALLOWED_ACCOUNT_TYPES = (
-    'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost',
+    'expense', 'expense_depreciation', 'expense_direct_cost',
     'income', 'income_other', 'equity',
 )
 
@@ -13,7 +12,6 @@ ALLOWED_ACCOUNT_TYPES = (
 class DnwPosCashReason(models.Model):
     _name = 'dnw.pos.cash.reason'
     _description = "POS Cash In and Out Reason"
-    _inherit = ['pos.load.mixin']
     _order = 'sequence, id'
     _check_company_auto = True
 
@@ -45,7 +43,7 @@ class DnwPosCashReason(models.Model):
         for reason in self.filtered('account_id'):
             error = reason._dnw_account_error()
             if error:
-                raise ValidationError(self.env._(
+                raise ValidationError(_(
                     "Account %(account)s cannot be used on a cash reason: %(error)s",
                     account=reason.account_id.sudo().display_name, error=error))
 
@@ -66,7 +64,7 @@ class DnwPosCashReason(models.Model):
     def _dnw_check_account_rights(self):
         """Raise if the user may not set the account of a reason."""
         if not self.env.su and not self.env.user.has_group('account.group_account_invoice'):
-            raise AccessError(self.env._(
+            raise AccessError(_(
                 "Only users with Invoicing rights can set the account of a cash reason."))
 
     def _dnw_account_error(self):
@@ -74,20 +72,20 @@ class DnwPosCashReason(models.Model):
         self.ensure_one()
         account = self.account_id.sudo()
         company = self.company_id.sudo()
-        if not account.active:
-            return self.env._("it is archived.")
+        if account.deprecated:
+            return _("it is deprecated.")
         if not account.filtered_domain(account._check_company_domain(company)):
-            return self.env._("it belongs to another company.")
+            return _("it belongs to another company.")
         if account.currency_id and account.currency_id != company.currency_id:
-            return self.env._("it uses another currency.")
+            return _("it uses another currency.")
         if account.account_type not in ALLOWED_ACCOUNT_TYPES and not (
                 account.account_type == 'asset_current' and account.reconcile):
-            return self.env._(
+            return _(
                 "use an expense, income, equity or reconcilable current asset account.")
         journals = self.env['account.journal'].sudo().with_context(active_test=False)
         if account == company.account_journal_suspense_account_id or journals.search_count(
                 [('suspense_account_id', '=', account.id)], limit=1):
-            return self.env._("it is a suspense account.")
+            return _("it is a suspense account.")
         return None
 
     def _dnw_can_book(self, config, move_type):
@@ -99,20 +97,3 @@ class DnwPosCashReason(models.Model):
             and (not self.config_ids or config in self.config_ids)
             and self.direction in ('both', move_type)
             and not self._dnw_account_error())
-
-    @api.model
-    def _load_pos_data_domain(self, data, config):
-        """Load the reasons of this shop."""
-        return Domain('company_id', '=', config.company_id.id) & (
-            Domain('config_ids', '=', False) | Domain('config_ids', 'in', config.id))
-
-    @api.model
-    def _load_pos_data_fields(self, config):
-        """The account is not sent to the till."""
-        return ['name', 'sequence', 'direction', 'note_required', 'write_date']
-
-    def _unrelevant_records(self, config):
-        """Drop archived reasons and reasons of other shops from the till cache."""
-        relevant = self.filtered('active').filtered_domain(
-            self._load_pos_data_domain({}, config))
-        return (self - relevant).ids
