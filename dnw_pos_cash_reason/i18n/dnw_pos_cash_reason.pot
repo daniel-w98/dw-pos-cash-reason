@@ -1,0 +1,294 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dnw_pos_cash_reason
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 20:40+0000\n"
+"PO-Revision-Date: 2026-12-24 20:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__account_id
+msgid "Account"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "Account %(account)s cannot be used on a cash reason: %(error)s"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__active
+msgid "Active"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_pos_cash_reason_view_form
+msgid "All shops"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_config__dnw_allow_free_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_res_config_settings__pos_dnw_allow_free_reason
+msgid "Allow Cash Moves Without Reason"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.res_config_settings_view_form
+msgid "Allow cash in and out with only a free text"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_pos_cash_reason_view_form
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_pos_cash_reason_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model,name:dnw_pos_cash_reason.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields.selection,name:dnw_pos_cash_reason.selection__dnw_pos_cash_reason__direction__in
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Cash In"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.actions.act_window,name:dnw_pos_cash_reason.dnw_cash_move_action
+#: model:ir.model.fields.selection,name:dnw_pos_cash_reason.selection__dnw_pos_cash_reason__direction__both
+#: model:ir.ui.menu,name:dnw_pos_cash_reason.dnw_cash_move_menu
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_pivot
+msgid "Cash In and Out"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__dnw_is_cash_move
+msgid "Cash In or Out"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields.selection,name:dnw_pos_cash_reason.selection__dnw_pos_cash_reason__direction__out
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Cash Out"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__dnw_cash_reason_id
+msgid "Cash Reason"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.actions.act_window,name:dnw_pos_cash_reason.dnw_pos_cash_reason_action
+#: model:ir.ui.menu,name:dnw_pos_cash_reason.dnw_pos_cash_reason_menu
+msgid "Cash Reasons"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.res_config_settings_view_form
+msgid "Cash moves without reason"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__dnw_cashier_name
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Cashier"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__company_id
+msgid "Company"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model,name:dnw_pos_cash_reason.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Date"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__direction
+msgid "Direction"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__display_name
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_config__display_name
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_session__display_name
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__id
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_config__id
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_pos_session__id
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_list
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Label"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,help:dnw_pos_cash_reason.field_dnw_pos_cash_reason__config_ids
+msgid "Leave empty to use the reason in all shops of the company."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__name
+msgid "Name"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-javascript
+#: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
+msgid "Note (optional)"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-javascript
+#: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
+msgid "Note (required)"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__note_required
+msgid "Note Required"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "Only users with Invoicing rights can set the account of a cash reason."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model,name:dnw_pos_cash_reason.model_dnw_pos_cash_reason
+msgid "POS Cash In and Out Reason"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model,name:dnw_pos_cash_reason.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model,name:dnw_pos_cash_reason.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-javascript
+#: code:addons/dnw_pos_cash_reason/static/src/cash_move_popup.js:0
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Reason"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_account_bank_statement_line__dnw_pos_config_id
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Shop"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,field_description:dnw_pos_cash_reason.field_dnw_pos_cash_reason__config_ids
+msgid "Shops"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/pos_session.py:0
+msgid "The amount must be more than zero."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model:ir.model.fields,help:dnw_pos_cash_reason.field_dnw_pos_cash_reason__account_id
+msgid ""
+"The money is booked to this account. Without an account it goes to the "
+"suspense account."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_list
+msgid "Total"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_pos_cash_reason_view_form
+msgid "e.g. Bank drop"
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "it belongs to another company."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "it is a suspense account."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "it is archived."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "it uses another currency."
+msgstr ""
+
+#. module: dnw_pos_cash_reason
+#. odoo-python
+#: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
+msgid "use an expense, income, equity or reconcilable current asset account."
+msgstr ""

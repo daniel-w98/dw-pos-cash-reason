@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Priority 99: a standard view of this model wins where one exists. Community
+         has none, so the session's Cash register button shows this list too. -->
+    <record id="dnw_cash_move_view_list" model="ir.ui.view">
+        <field name="name">dnw.cash.move.list</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="dnw_pos_config_id"/>
+                <field name="pos_session_id"/>
+                <field name="dnw_cashier_name"/>
+                <field name="dnw_cash_reason_id"/>
+                <field name="payment_ref" string="Label"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dnw_cash_move_view_pivot" model="ir.ui.view">
+        <field name="name">dnw.cash.move.pivot</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <pivot string="Cash In and Out">
+                <field name="dnw_cash_reason_id" type="row"/>
+                <field name="dnw_pos_config_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="dnw_cash_move_view_search" model="ir.ui.view">
+        <field name="name">dnw.cash.move.search</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="dnw_cash_reason_id"/>
+                <field name="dnw_pos_config_id"/>
+                <field name="dnw_cashier_name"/>
+                <field name="payment_ref" string="Label"/>
+                <filter string="Cash In" name="cash_in" domain="[('amount', '>', 0)]"/>
+                <filter string="Cash Out" name="cash_out" domain="[('amount', '&lt;', 0)]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Reason" name="group_reason"
+                            context="{'group_by': 'dnw_cash_reason_id'}"/>
+                    <filter string="Shop" name="group_shop"
+                            context="{'group_by': 'dnw_pos_config_id'}"/>
+                    <filter string="Cashier" name="group_cashier"
+                            context="{'group_by': 'dnw_cashier_name'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dnw_cash_move_action" model="ir.actions.act_window">
+        <field name="name">Cash In and Out</field>
+        <field name="res_model">account.bank.statement.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('dnw_is_cash_move', '=', True)]</field>
+        <field name="search_view_id" ref="dnw_cash_move_view_search"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('dnw_cash_move_view_list')}),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('dnw_cash_move_view_pivot')}),
+        ]"/>
+    </record>
+
+    <menuitem id="dnw_cash_move_menu"
+              action="dnw_cash_move_action"
+              parent="point_of_sale.menu_point_rep"
+              groups="point_of_sale.group_pos_manager"
+              sequence="10"/>
+</odoo>

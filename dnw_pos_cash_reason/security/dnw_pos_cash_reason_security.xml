@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_pos_cash_reason_company_rule" model="ir.rule">
+        <field name="name">POS cash reason: own companies</field>
+        <field name="model_id" ref="model_dnw_pos_cash_reason"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- A statement line is read through its journal entry. Odoo lets POS users
+         read only the entries of POS orders, so the report would stay empty. -->
+    <record id="dnw_cash_move_entry_pos_manager_rule" model="ir.rule">
+        <field name="name">POS manager: read entries of cash in and out</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('statement_line_id.dnw_is_cash_move', '=', True)]</field>
+        <field name="groups" eval="[Command.link(ref('point_of_sale.group_pos_manager'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
