@@ -1,6 +1,6 @@
 # POS Cash Reasons
 
-Pick a reason for cash in and cash out at the till. Odoo books the money to the account of that reason, not to the suspense account. Odoo 19, Community and Enterprise. Depends on Point of Sale only.
+Pick a reason for cash in and cash out at the till. Odoo books the money to the account of that reason, not to the suspense account. Odoo 18, Community and Enterprise. Depends on Point of Sale only.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Without a reason, or with a reason that has no account, the money goes to the su
 7. Tick **Note Required** if the person at the till must write a note.
 8. Optional: in the Point of Sale settings of a shop, untick **Cash moves without reason** to require a reason from the list.
 
-An open till keeps its data. After a change, press **Reload Data** in the till menu, or open the till again from **Point of Sale > Dashboard**. Reloading the browser page is not enough. **Reload Data** deletes unsaved orders, so finish them first.
+An open till keeps its data. After a change, reload the till page in the browser, or open the till again from **Point of Sale > Dashboard**. Do not do this while the till is offline or still has data to send.
 
 ## Daily use
 
@@ -36,11 +36,11 @@ The [user guide](../docs/user-guide.md) has account examples.
 
 Allowed: expense, income and equity accounts, and current asset accounts that allow reconciliation (for money on the way to the bank).
 
-Refused: customer and vendor accounts, bank, cash and credit card accounts, suspense accounts, Current Year Earnings, other account types, archived accounts, accounts of another company and accounts in another currency than the company.
+Refused: customer and vendor accounts, bank, cash and credit card accounts, suspense accounts, Current Year Earnings, other account types, deprecated accounts, accounts of another company and accounts in another currency than the company.
 
 ## When the money goes to the suspense account
 
-A move is never refused because of its reason. It can arrive late, after the till was offline. The money goes to the suspense account, as in standard Odoo, and the label keeps the reason name, when:
+A move is never refused because of its reason. It can arrive late, after the till was offline. The till keeps such a move only while its page stays open. The money goes to the suspense account, as in standard Odoo, and the label keeps the reason name, when:
 
 - the reason was archived or deleted,
 - the reason has no account, or its account is not allowed any more,
@@ -51,17 +51,17 @@ A move is never refused because of its reason. It can arrive late, after the til
 | Who | Reasons | Account of a reason | Cash in and out |
 |---|---|---|---|
 | POS user | Read | No | Only with Invoicing rights |
-| POS administrator | Read, create, change, delete | Read | Yes |
+| POS administrator | Read, create, change, delete | Read | Only with Invoicing rights |
 | POS administrator with Invoicing | Read, create, change, delete | Set and change | Yes |
 
-The right to record cash moves is the standard Odoo one. This module does not change it. With employee logins (`pos_hr`), Odoo shows the button only to employees with the manager role.
+The right to record cash moves is the standard Odoo 18 one: Invoicing rights are needed. This module does not change it. With employee logins (`pos_hr`), Odoo shows the button only to employees with the manager role.
 
 POS administrators can also read the journal entries of cash in and out, without changing them. The report needs this. As with every entry they can read, they can add a message to it.
 
 ## Limits
 
-- Odoo 19 only.
-- No tax. A purchase with tax still needs a vendor bill.
+- Odoo 18 only.
+- No tax, also when the account has a default tax. A purchase with tax still needs a vendor bill.
 - A bank drop books only the cash side. Match the deposit on the bank statement as usual.
 - **Note Required** and **Cash moves without reason** are checked on the till screen only. The server does not refuse a move for these.
 - When a direction has no reasons for the shop, the window works as in standard Odoo, even when cash moves without reason are off.
@@ -75,7 +75,7 @@ POS administrators can also read the journal entries of cash in and out, without
 
 - Model `dnw.pos.cash.reason`. Fields on `account.bank.statement.line`: `dnw_cash_reason_id`, `dnw_is_cash_move`, `dnw_pos_config_id`, `dnw_cashier_name`. On `pos.config`: `dnw_allow_free_reason`.
 - The till sends the reason id in `extras` of `try_cash_in_out`. The account is looked up on the server and is never sent to the till.
-- The booking uses `counterpart_account_id` in `pos.session._prepare_account_bank_statement_line_vals`.
+- The booking uses `counterpart_account_id` in `pos.session._prepare_account_bank_statement_line_vals`. For a move with a reason, `try_cash_in_out` sets the context `skip_computed_taxes`, so Odoo 18 does not add the default tax of the account.
 - With the module, an amount of zero or less is refused for a move with a reason.
 
 ## Tests

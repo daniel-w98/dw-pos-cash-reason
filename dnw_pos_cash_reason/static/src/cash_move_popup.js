@@ -1,14 +1,6 @@
-import { CashMovePopup } from "@point_of_sale/app/components/popups/cash_move_popup/cash_move_popup";
-import { DataServiceOptions } from "@point_of_sale/app/models/data_service_options";
+import { CashMovePopup } from "@point_of_sale/app/navbar/cash_move_popup/cash_move_popup";
 import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
-
-// Let the till remove archived reasons from its cache.
-patch(DataServiceOptions.prototype, {
-    get cleanupModels() {
-        return [...super.cleanupModels, "dnw.pos.cash.reason"];
-    },
-});
 
 patch(CashMovePopup.prototype, {
     setup() {
@@ -48,7 +40,7 @@ patch(CashMovePopup.prototype, {
         if (reason) {
             return (
                 this.env.utils.isValidFloat(this.state.amount) &&
-                this.pos.currency.round(this.env.utils.parseValidFloat(this.state.amount)) > 0 &&
+                this.env.utils.roundCurrency(this.env.utils.parseValidFloat(this.state.amount)) > 0 &&
                 (!reason.note_required || this.state.reason.trim() !== "")
             );
         }
@@ -77,8 +69,8 @@ patch(CashMovePopup.prototype, {
         return done;
     },
 
-    _prepareTryCashInOutPayload() {
-        const result = super._prepareTryCashInOutPayload(...arguments);
+    _prepare_try_cash_in_out_payload() {
+        const result = super._prepare_try_cash_in_out_payload(...arguments);
         if (this.dnwSent) {
             result[result.length - 1] = { ...result[result.length - 1], ...this.dnwSent };
         }

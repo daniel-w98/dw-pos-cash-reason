@@ -1,21 +1,21 @@
 # POS Cash Reasons: requirements
 
-Odoo 19, Community and Enterprise. Module `dnw_pos_cash_reason`.
+Odoo 18, Community and Enterprise. Module `dnw_pos_cash_reason`.
 
 ## Background
 
-A shop takes money out of the drawer to bring it to the bank or to buy small things. It also puts money in, for example change. In standard Odoo 19 the person at the till types a free text, and the money is booked to the suspense account. Later somebody sorts every line by hand.
+A shop takes money out of the drawer to bring it to the bank or to buy small things. It also puts money in, for example change. In standard Odoo 18 the person at the till types a free text, and the money is booked to the suspense account. Later somebody sorts every line by hand.
 
 **Goal:** the person at the till picks a reason, the money is booked to the right account at once, and the owner sees the moves by reason.
 
 **Users:**
 - The owner or manager sets up the reasons and reads the report.
-- The person at the till records the moves. This is a POS administrator or a user with Invoicing rights, as in standard Odoo.
+- The person at the till records the moves. This is a user with Invoicing rights, as in standard Odoo 18.
 - The accountant chooses the accounts and checks the books.
 
 ## Gap
 
-| Need | Standard Odoo 19 | Module adds |
+| Need | Standard Odoo 18 | Module adds |
 |---|---|---|
 | Say why money moved | Free text | A list of reasons |
 | Book to the right account | Always the suspense account | The account of the reason |
@@ -41,10 +41,10 @@ Accept: no error and the suspense account for: no reason, wrong direction, wrong
 Accept: 0 and -50 are refused and nothing is booked.
 
 **CSH-06 Allowed accounts** (must). Expense, income, equity and reconcilable current asset accounts only.
-Accept: customer, vendor, bank and cash, credit card, fixed and non-current asset, prepayment, liability, Current Year Earnings, off-balance, non-reconcilable current asset, suspense (also of an archived journal), archived, other company and other currency are refused. An account of the parent company works in a branch.
+Accept: customer, vendor, bank and cash, credit card, fixed and non-current asset, prepayment, liability, Current Year Earnings, off-balance, non-reconcilable current asset, suspense (also of an archived journal), deprecated, other company and other currency are refused. An account of the parent company works in a branch.
 
 **CSH-07 Rights** (must). Who may record cash moves is unchanged. POS users read reasons of their companies. POS administrators manage them. Only a user with Invoicing rights and POS administrator rights sets or changes the account.
-Accept: a POS user with no Invoicing rights cannot record a move. A POS administrator without Invoicing rights creates a reason but gets an error when setting the account, also through a default value. Duplicating a reason does not copy the account.
+Accept: a POS user or POS administrator with no Invoicing rights cannot record a move. A POS administrator without Invoicing rights creates a reason but gets an error when setting the account, also through a default value. Duplicating a reason does not copy the account.
 
 **CSH-08 Till** (must). The cash window shows the reasons that fit the shop and the chosen direction. The account is not sent to the till.
 Accept: picking a reason marks it, picking it again removes the mark, and switching Cash In and Cash Out removes it too.
@@ -68,5 +68,5 @@ Accept: a move by the employee "Till Employee" shows that name.
 - A limit on amounts, or approval of a move.
 - Changing who may record cash moves.
 - Moves recorded before the installation.
-- Odoo 18 and Odoo 20.
+- Other Odoo versions.
 - **Note Required** and the free text setting on the server.

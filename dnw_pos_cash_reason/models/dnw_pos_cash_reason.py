@@ -1,11 +1,10 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
-from odoo.fields import Domain
 
 # Account types a reason may book to. A current asset is allowed only when it
 # can be reconciled (a transfer account).
 ALLOWED_ACCOUNT_TYPES = (
-    'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost',
+    'expense', 'expense_depreciation', 'expense_direct_cost',
     'income', 'income_other', 'equity',
 )
 
@@ -29,6 +28,7 @@ class DnwPosCashReason(models.Model):
         'account.account', string="Account", check_company=True, copy=False,
         ondelete='restrict', groups='point_of_sale.group_pos_manager',
         domain=[
+            ('deprecated', '=', False),
             '|', ('account_type', 'in', ALLOWED_ACCOUNT_TYPES),
             '&', ('account_type', '=', 'asset_current'), ('reconcile', '=', True),
         ],
@@ -74,8 +74,8 @@ class DnwPosCashReason(models.Model):
         self.ensure_one()
         account = self.account_id.sudo()
         company = self.company_id.sudo()
-        if not account.active:
-            return self.env._("it is archived.")
+        if account.deprecated:
+            return self.env._("it is deprecated.")
         if not account.filtered_domain(account._check_company_domain(company)):
             return self.env._("it belongs to another company.")
         if account.currency_id and account.currency_id != company.currency_id:
@@ -101,18 +101,15 @@ class DnwPosCashReason(models.Model):
             and not self._dnw_account_error())
 
     @api.model
-    def _load_pos_data_domain(self, data, config):
+    def _load_pos_data_domain(self, data):
         """Load the reasons of this shop."""
-        return Domain('company_id', '=', config.company_id.id) & (
-            Domain('config_ids', '=', False) | Domain('config_ids', 'in', config.id))
+        config = self.env['pos.config'].browse(data['pos.config']['data'][0]['id'])
+        return [
+            ('company_id', '=', config.company_id.id),
+            '|', ('config_ids', '=', False), ('config_ids', 'in', config.id),
+        ]
 
     @api.model
-    def _load_pos_data_fields(self, config):
+    def _load_pos_data_fields(self, config_id):
         """The account is not sent to the till."""
-        return ['name', 'sequence', 'direction', 'note_required', 'write_date']
-
-    def _unrelevant_records(self, config):
-        """Drop archived reasons and reasons of other shops from the till cache."""
-        relevant = self.filtered('active').filtered_domain(
-            self._load_pos_data_domain({}, config))
-        return (self - relevant).ids
+        return ['name', 'sequence', 'direction', 'note_required']

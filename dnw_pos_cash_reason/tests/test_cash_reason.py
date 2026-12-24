@@ -23,7 +23,7 @@ class TestCashReason(DnwCashReasonCommon):
         self.assertEqual(line.payment_ref, f'{session.name}-out-Parking: station')
         self.assertEqual(line.dnw_cash_reason_id, self.reason_out)
         self.assertEqual(line.dnw_pos_config_id, self.config)
-        self.assertEqual(line.dnw_cashier_name, self.manager.name)
+        self.assertEqual(line.dnw_cashier_name, self.recorder.name)
 
     def test_cash_in_books_to_reason_account(self):
         session = self._open_session()
@@ -111,9 +111,9 @@ class TestCashReason(DnwCashReasonCommon):
 
     def test_account_no_longer_allowed(self):
         session = self._open_session()
-        self.expense.active = False
+        self.expense.deprecated = True
         self.assertSuspense(self._move(session, 'out', 1.0, self.reason_out))
-        self.expense.active = True
+        self.expense.deprecated = False
         self.expense.account_type = 'liability_current'
         self.assertSuspense(self._move(session, 'out', 1.0, self.reason_out))
         self.expense.account_type = 'expense'
@@ -135,7 +135,7 @@ class TestCashReason(DnwCashReasonCommon):
 
     def test_allowed_accounts(self):
         for index, account_type in enumerate((
-                'expense', 'expense_other', 'expense_depreciation',
+                'expense', 'expense_depreciation',
                 'expense_direct_cost', 'income', 'income_other', 'equity')):
             account = self._create_account(f'dnwa{index}', account_type)
             self._create_reason(account_type, 'out', account)
@@ -176,9 +176,9 @@ class TestCashReason(DnwCashReasonCommon):
         with self.assertRaisesRegex(ValidationError, 'suspense'):
             self.reason_out.account_id = self.transfer
 
-    def test_refused_archived_account(self):
-        self.income.active = False
-        with self.assertRaisesRegex(ValidationError, 'archived'):
+    def test_refused_deprecated_account(self):
+        self.income.deprecated = True
+        with self.assertRaisesRegex(ValidationError, 'deprecated'):
             self.reason_out.account_id = self.income
 
     def test_refused_other_currency(self):
@@ -260,13 +260,12 @@ class TestCashReason(DnwCashReasonCommon):
         self.assertEqual(reason.account_id, self.income)
 
     def test_cash_move_rights_unchanged(self):
+        """As in standard Odoo 18, only Invoicing rights allow a cash move."""
         session = self._open_session()
-        with self.assertRaises(AccessError):
-            self._move(session, 'out', 1.0, self.reason_out, user=self.cashier)
-        invoicing = new_test_user(
-            self.env, login='dnw_inv',
-            groups='base.group_user,point_of_sale.group_pos_user,account.group_account_invoice')
-        line = self._move(session, 'out', 1.0, self.reason_out, user=invoicing)
+        for user in (self.cashier, self.manager):
+            with self.assertRaises(AccessError):
+                self._move(session, 'out', 1.0, self.reason_out, user=user)
+        line = self._move(session, 'out', 1.0, self.reason_out, user=self.recorder)
         self.assertEqual(self._counterpart(line), self.expense)
 
     # Closing
@@ -315,15 +314,15 @@ class TestCashReason(DnwCashReasonCommon):
         session = self._open_session()
         session = session.with_user(self.cashier)
         loaded = session.load_data([])
-        self.assertTrue(loaded['pos.config'][0]['dnw_allow_free_reason'])
-        data = loaded['dnw.pos.cash.reason']
+        self.assertTrue(loaded['pos.config']['data'][0]['dnw_allow_free_reason'])
+        data = loaded['dnw.pos.cash.reason']['data']
         self.assertEqual({r['name'] for r in data}, {'Parking', 'Change money'})
         self.assertNotIn('account_id', data[0])
-        self.assertIn('dnw.pos.cash.reason', session.load_data_params())
+        self.assertNotIn(shop_b.id, [r['id'] for r in data])
+        # The till reads the list again when it is loaded again.
         self.reason_in.active = False
-        removed = session.filter_local_data(
-            {'dnw.pos.cash.reason': (self.reason_out + self.reason_in + shop_b).ids})
-        self.assertEqual(set(removed['dnw.pos.cash.reason']), set((self.reason_in + shop_b).ids))
+        data = session.load_data([])['dnw.pos.cash.reason']['data']
+        self.assertEqual([r['id'] for r in data], self.reason_out.ids)
 
     def test_report_as_manager(self):
         session = self._open_session()
@@ -337,7 +336,7 @@ class TestCashReason(DnwCashReasonCommon):
         self.assertEqual({r.name: total for r, total in groups.items()},
                          {'Parking': -25.0, 'Change money': 50.0})
         for groupby in ('dnw_pos_config_id', 'dnw_cashier_name', 'date:day'):
-            self.assertEqual(len(Line.formatted_read_group(domain, [groupby], ['amount:sum'])), 1)
+            self.assertEqual(len(Line.read_group(domain, ['amount:sum'], [groupby], lazy=False)), 1)
         views = Line.get_views(
             action.views + [(action.search_view_id.id, 'search')])
         self.assertEqual(set(views['views']), {'list', 'pivot', 'search'})

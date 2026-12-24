@@ -52,12 +52,12 @@ Requirements: CSH-11, CSH-12
 
 ### FT-CSH-08 Free text off
 Requirements: CSH-09
-- Steps: in the settings of Harbor Shop untick **Cash moves without reason**. In the till menu press **Reload Data**. Cash Out, amount 5, type a text. Look at **Confirm**. Tap Shop supplies. Then tick the setting again.
+- Steps: in the settings of Harbor Shop untick **Cash moves without reason**. Reload the till page. Cash Out, amount 5, type a text. Look at **Confirm**. Tap Shop supplies. Then tick the setting again.
 - Expected: **Confirm** is off with only a text, and on after tapping the reason.
 
 ### FT-CSH-09 Reason for one shop, archived reason
 Requirements: CSH-01
-- Steps: make a second shop. Set **Shops** of Shop supplies to it. Archive Owner adds cash. In the till menu of Harbor Shop press **Reload Data**.
+- Steps: make a second shop. Set **Shops** of Shop supplies to it. Archive Owner adds cash. Reload the till page of Harbor Shop.
 - Expected: neither reason is shown. Set them back afterwards.
 
 ### FT-CSH-10 Closing the register
@@ -68,9 +68,9 @@ Requirements: CSH-10
 ### FT-CSH-11 Rights
 Requirements: CSH-07
 - Steps: log in as a POS administrator without Invoicing rights. Open a reason. Then log in as a POS user without Invoicing rights and open the till.
-- Expected: the administrator can change the name but not the account. The POS user has no **Cash In/Out** in the till menu and no Cash Reasons menu.
+- Expected: the administrator can change the name but not the account, and has no **Cash In/Out** in the till menu. The POS user has no **Cash In/Out** in the till menu and no Cash Reasons menu.
 
 ### FT-CSH-12 Offline
 Requirements: CSH-04
-- Steps: open the till. Turn off the network of the till device. Record a move with a reason. Turn the network on again and wait.
+- Steps: open the till. Turn off the network of the till device. Record a move with a reason. Do not reload or close the till page. Turn the network on again and wait.
 - Expected: the move appears once in the report with its reason and account.

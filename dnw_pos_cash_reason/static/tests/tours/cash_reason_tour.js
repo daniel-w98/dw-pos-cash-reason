@@ -1,5 +1,5 @@
-import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
-import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
+import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
+import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("dnw_pos_cash_reason_tour", {
@@ -10,7 +10,7 @@ registry.category("web_tour.tours").add("dnw_pos_cash_reason_tour", {
             Chrome.clickMenuOption("Cash In/Out"),
             {
                 content: "Enter the amount",
-                trigger: ".modal input.o_input",
+                trigger: ".modal .input-amount input",
                 run: "edit 5",
             },
             {

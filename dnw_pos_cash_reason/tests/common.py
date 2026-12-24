@@ -9,7 +9,7 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids += cls.env.ref('point_of_sale.group_pos_manager')
+        cls.env.user.groups_id += cls.env.ref('point_of_sale.group_pos_manager')
         cls.company = cls.company_data['company']
         cls.cash_journal = cls.env['account.journal'].create({
             'name': 'Till Cash', 'type': 'cash', 'code': 'TILL',
@@ -36,6 +36,10 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
             cls.env, login='dnw_manager', groups='base.group_user,point_of_sale.group_pos_manager')
         cls.cashier = new_test_user(
             cls.env, login='dnw_cashier', groups='base.group_user,point_of_sale.group_pos_user')
+        # Odoo 18 needs Invoicing rights to record a cash move.
+        cls.recorder = new_test_user(
+            cls.env, login='dnw_recorder',
+            groups='base.group_user,point_of_sale.group_pos_user,account.group_account_invoice')
 
     @classmethod
     def _create_account(cls, code, account_type, **vals):
@@ -60,8 +64,8 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
         if reason is not None:
             extras.update(dnw_reason_id=reason.id, dnw_reason_name=name, dnw_note=note)
         before = session.sudo().statement_line_ids
-        session.with_user(user or self.manager).try_cash_in_out(
-            move_type, amount, note, (user or self.manager).partner_id.id, extras)
+        session.with_user(user or self.recorder).try_cash_in_out(
+            move_type, amount, note, extras)
         return session.sudo().statement_line_ids - before
 
     def _counterpart(self, line):

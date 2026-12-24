@@ -6,12 +6,21 @@ class PosSession(models.Model):
     _inherit = 'pos.session'
 
     @api.model
-    def _load_pos_data_models(self, config):
+    def _load_pos_data_models(self, config_id):
         """Send the cash reasons to the till."""
-        return super()._load_pos_data_models(config) + ['dnw.pos.cash.reason']
+        return super()._load_pos_data_models(config_id) + ['dnw.pos.cash.reason']
+
+    def try_cash_in_out(self, _type, amount, reason, extras):
+        """Keep the default tax of the reason's account off the entry.
+
+        Odoo 18 would add it and then refuse the move.
+        """
+        if extras.get('dnw_reason_id'):
+            self = self.with_context(skip_computed_taxes=True)
+        return super(PosSession, self).try_cash_in_out(_type, amount, reason, extras)
 
     def _prepare_account_bank_statement_line_vals(
-            self, session, sign, amount, reason, partner_id, extras):
+            self, session, sign, amount, reason, extras):
         """Book a cash move to the account of its reason.
 
         A move recorded offline arrives later. An invalid reason must not raise,
@@ -30,7 +39,7 @@ class PosSession(models.Model):
             reason = ': '.join(part for part in (name, note) if part)
 
         vals = super()._prepare_account_bank_statement_line_vals(
-            session, sign, amount, reason, partner_id, extras)
+            session, sign, amount, reason, extras)
         vals['dnw_is_cash_move'] = True
         if picked and picked.company_id == session.company_id:
             vals['dnw_cash_reason_id'] = picked.id
