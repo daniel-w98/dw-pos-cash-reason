@@ -28,7 +28,7 @@ An open till keeps its data. After a change, reload the till page in the browser
 
 Open the till menu and press **Cash In/Out**. Choose **Cash In** or **Cash Out**, enter the amount, tap a reason, add a note and press **Confirm**. Tap the reason again to unselect it.
 
-**Point of Sale > Reporting > Cash In and Out** (POS administrators) shows the moves as a list or a pivot table. **Cashier** is the employee, or without employee logins the user who recorded the move.
+**Point of Sale > Reporting > Cash In and Out** (POS administrators) shows the moves as a list or a pivot table. The filter **Without Reason** shows the moves where nobody picked a reason. **Cashier** is the employee, or without employee logins the user who recorded the move.
 
 The [user guide](../docs/user-guide.md) has account examples.
 

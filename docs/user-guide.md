@@ -78,6 +78,8 @@ Use the same idea for **Change money**: the till gets cash, and the withdrawal a
 
 ![List of cash moves with reason, shop and cashier](../dnw_pos_cash_reason/static/description/03_report_ce.png)
 
+The filter **Without Reason** shows the moves where nobody picked a reason.
+
 In the demo day the moves are: Bank drop -60, Parking and fuel -35, Change money +20 and +100, and a free text of -4. The total is 21. The pivot view shows one total per reason: Change money 120, and **None** for the free text.
 
 ## Questions and answers

@@ -284,3 +284,8 @@ msgstr ""
 #: code:addons/dnw_pos_cash_reason/models/dnw_pos_cash_reason.py:0
 msgid "use an expense, income, equity or reconcilable current asset account."
 msgstr ""
+
+#. module: dnw_pos_cash_reason
+#: model_terms:ir.ui.view,arch_db:dnw_pos_cash_reason.dnw_cash_move_view_search
+msgid "Without Reason"
+msgstr ""

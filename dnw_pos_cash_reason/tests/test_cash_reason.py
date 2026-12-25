@@ -1,3 +1,7 @@
+from ast import literal_eval
+
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
@@ -323,6 +327,18 @@ class TestCashReason(DnwCashReasonCommon):
         self.reason_in.active = False
         data = session.load_data([])['dnw.pos.cash.reason']['data']
         self.assertEqual([r['id'] for r in data], self.reason_out.ids)
+
+    def test_filter_without_reason(self):
+        """The filter of the report finds only the moves where nobody picked a reason."""
+        session = self._open_session()
+        self._move(session, 'out', 20.0, self.reason_out)
+        self._move(session, 'out', 5.0)
+        view = self.env.ref('dnw_pos_cash_reason.dnw_cash_move_view_search')
+        filter_node = etree.fromstring(view.arch).find(".//filter[@name='no_reason']")
+        lines = self.env['account.bank.statement.line'].search(
+            [('dnw_is_cash_move', '=', True), ('pos_session_id', '=', session.id)]
+            + literal_eval(filter_node.get('domain')))
+        self.assertEqual(lines.mapped('amount'), [-5.0])
 
     def test_report_as_manager(self):
         session = self._open_session()
