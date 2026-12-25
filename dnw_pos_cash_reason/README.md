@@ -28,7 +28,7 @@ An open till keeps its data. After a change, reload the browser page of the till
 
 Open the till menu and press **Cash In/Out**. Choose **Cash In** or **Cash Out**, enter the amount, tap a reason, add a note and press **Confirm**. Tap the reason again to unselect it.
 
-**Point of Sale > Reporting > Cash In and Out** (POS administrators) shows the moves as a list or a pivot table. **Cashier** is the Odoo user who was logged in when the move was recorded, also with employee logins.
+**Point of Sale > Reporting > Cash In and Out** (POS administrators) shows the moves as a list or a pivot table. The filter **Without Reason** shows the moves where nobody picked a reason. **Cashier** is the Odoo user who was logged in when the move was recorded, also with employee logins.
 
 The [user guide](../docs/user-guide.md) has account examples.
 

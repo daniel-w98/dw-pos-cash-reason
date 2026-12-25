@@ -46,6 +46,8 @@
                 <filter string="Cash In" name="cash_in" domain="[('amount', '>', 0)]"/>
                 <filter string="Cash Out" name="cash_out" domain="[('amount', '&lt;', 0)]"/>
                 <separator/>
+                <filter string="Without Reason" name="no_reason" domain="[('dnw_cash_reason_id', '=', False)]"/>
+                <separator/>
                 <filter string="Date" name="date" date="date"/>
                 <group expand="0" string="Group By">
                     <filter string="Reason" name="group_reason"

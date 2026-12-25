@@ -1,6 +1,6 @@
 # POS Cash Reasons: test report for Odoo 17
 
-Date: 25 December 2026. Odoo 17.0, Community and Enterprise. Module version 17.0.1.0.0.
+Date: 25 December 2026. Odoo 17.0, Community and Enterprise. Module version 17.0.1.1.0.
 
 **Result: no functional bug is open.**
 
@@ -8,9 +8,9 @@ Date: 25 December 2026. Odoo 17.0, Community and Enterprise. Module version 17.0
 
 | Database | Tests | Failed | Skipped |
 |---|---|---|---|
-| Community, with employee logins (`pos_hr`) | 39 | 0 | 1 |
-| Enterprise, with employee logins (`pos_hr`) | 39 | 0 | 1 |
-| New database with only Point of Sale and employee logins | 39 | 0 | 1 |
+| Community, with employee logins (`pos_hr`) | 40 | 0 | 1 |
+| Enterprise, with employee logins (`pos_hr`) | 40 | 0 | 1 |
+| New database with only Point of Sale and employee logins | 40 | 0 | 1 |
 
 The skipped test is the till tour. It needs Chrome and the Python package `websocket-client`, which our test server does not have. We did its steps on the real till instead.
 
