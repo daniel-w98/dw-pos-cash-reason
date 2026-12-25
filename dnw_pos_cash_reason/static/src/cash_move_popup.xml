@@ -4,16 +4,16 @@
     <t t-name="dnw_pos_cash_reason.CashMovePopup" t-inherit="point_of_sale.CashMovePopup"
        t-inherit-mode="extension">
         <xpath expr="//div[hasclass('form-floating')]" position="before">
-            <div t-if="dnwReasons.length" class="dnw-cash-reasons d-flex flex-wrap gap-2 mb-2">
-                <button t-foreach="dnwReasons" t-as="reason" t-key="reason.id" type="button"
+            <div t-if="this.dnwReasons.length" class="dnw-cash-reasons d-flex flex-wrap gap-2 mb-2">
+                <button t-foreach="this.dnwReasons" t-as="reason" t-key="reason.id" type="button"
                         class="dnw-cash-reason btn btn-lg text-break"
-                        t-att-class="state.dnwReasonId === reason.id ? 'btn-primary active' : 'btn-secondary'"
+                        t-att-class="this.state.dnwReasonId === reason.id ? 'btn-primary active' : 'btn-secondary'"
                         t-on-click="() => this.dnwPickReason(reason)"
-                        t-esc="reason.name"/>
+                        t-out="reason.name"/>
             </div>
         </xpath>
         <xpath expr="//label[@for='reason']" position="replace">
-            <label for="reason" t-esc="dnwNoteLabel"/>
+            <label for="reason" t-out="this.dnwNoteLabel"/>
         </xpath>
     </t>
 

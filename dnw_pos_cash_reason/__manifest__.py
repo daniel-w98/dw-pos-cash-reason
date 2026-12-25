@@ -1,6 +1,6 @@
 {
     'name': 'POS Cash Reasons',
-    'version': '19.0.1.1.0',
+    'version': '20.0.1.1.0',
     'category': 'Sales/Point of Sale',
     'summary': 'Pick a reason for cash in and out and book it to the right account',
     'description': """
@@ -14,8 +14,7 @@ instead of the suspense account. Includes a report by reason, shop and cashier.
     'license': 'LGPL-3',
     'depends': ['point_of_sale'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/dnw_pos_cash_reason_security.xml',
+        'security/ir.access.csv',
         'views/dnw_pos_cash_reason_views.xml',
         'views/account_bank_statement_line_views.xml',
         'views/res_config_settings_views.xml',

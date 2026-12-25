@@ -101,8 +101,9 @@ class DnwPosCashReason(models.Model):
             and not self._dnw_account_error())
 
     @api.model
-    def _load_pos_data_domain(self, data, config):
+    def _load_pos_data_domain(self, data):
         """Load the reasons of this shop."""
+        config = data['pos.config']
         return Domain('company_id', '=', config.company_id.id) & (
             Domain('config_ids', '=', False) | Domain('config_ids', 'in', config.id))
 
@@ -110,9 +111,3 @@ class DnwPosCashReason(models.Model):
     def _load_pos_data_fields(self, config):
         """The account is not sent to the till."""
         return ['name', 'sequence', 'direction', 'note_required', 'write_date']
-
-    def _unrelevant_records(self, config):
-        """Drop archived reasons and reasons of other shops from the till cache."""
-        relevant = self.filtered('active').filtered_domain(
-            self._load_pos_data_domain({}, config))
-        return (self - relevant).ids

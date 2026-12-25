@@ -1,14 +1,6 @@
 import { CashMovePopup } from "@point_of_sale/app/components/popups/cash_move_popup/cash_move_popup";
-import { DataServiceOptions } from "@point_of_sale/app/models/data_service_options";
 import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
-
-// Let the till remove archived reasons from its cache.
-patch(DataServiceOptions.prototype, {
-    get cleanupModels() {
-        return [...super.cleanupModels, "dnw.pos.cash.reason"];
-    },
-});
 
 patch(CashMovePopup.prototype, {
     setup() {
@@ -47,8 +39,8 @@ patch(CashMovePopup.prototype, {
         const reason = this.dnwReason;
         if (reason) {
             return (
-                this.env.utils.isValidFloat(this.state.amount) &&
-                this.pos.currency.round(this.env.utils.parseValidFloat(this.state.amount)) > 0 &&
+                this.pos.isValidFloat(this.state.amount) &&
+                this.pos.currency.round(this.pos.parseCurrency(this.state.amount)) > 0 &&
                 (!reason.note_required || this.state.reason.trim() !== "")
             );
         }
@@ -59,28 +51,26 @@ patch(CashMovePopup.prototype, {
     },
 
     async confirm() {
-        const reason = this.dnwReason;
         if (this.dnwReasons.length && !this.isValidCashMove()) {
             return;
         }
-        if (!reason) {
-            return super.confirm(...arguments);
-        }
-        const note = this.state.reason.trim();
-        this.dnwSent = { dnw_reason_id: reason.id, dnw_reason_name: reason.name, dnw_note: note };
-        // Odoo reads the text and builds the payload before its first await. It
-        // gets "Reason: note" for the receipt, then the window gets the note back.
-        this.state.reason = note ? `${reason.name}: ${note}` : reason.name;
-        const done = super.confirm(...arguments);
-        this.state.reason = note;
-        this.dnwSent = null;
-        return done;
+        return super.confirm(...arguments);
     },
 
-    _prepareTryCashInOutPayload() {
-        const result = super._prepareTryCashInOutPayload(...arguments);
-        if (this.dnwSent) {
-            result[result.length - 1] = { ...result[result.length - 1], ...this.dnwSent };
+    /** Send the reason in the context, which also works together with other modules. */
+    _getCashInOutExtraParams() {
+        const result = super._getCashInOutExtraParams(...arguments);
+        if (this.dnwReason) {
+            const { id, name } = this.dnwReason;
+            result.context = { ...result.context, dnw_cash_reason: { id, name } };
+        }
+        return result;
+    },
+
+    getMoveReceiptProps() {
+        const result = super.getMoveReceiptProps(...arguments);
+        if (this.dnwReason) {
+            result.reason = [this.dnwReason.name, result.reason].filter(Boolean).join(": ");
         }
         return result;
     },

@@ -1,6 +1,6 @@
 # POS Cash Reasons: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 20, Community and Enterprise. Free, LGPL-3.
 
 The person at the till picks why money goes in or out. Odoo books it to the account of that reason. The examples use the demo shop **Harbor Shop**.
 
@@ -26,13 +26,13 @@ Only a user with Invoicing rights and POS administrator rights can set the accou
 
 If everybody must pick a reason, open **Point of Sale > Configuration > Settings**, choose the shop and untick **Cash moves without reason**.
 
-Keep the list short. After you change reasons or this setting, press **Reload Data** in the menu of an open till. Reloading the browser page is not enough. **Reload Data** deletes unsaved orders, so finish them first. To stop using a reason, archive it.
+Keep the list short. After you change reasons or this setting, press the **Reload Data** tile in the menu of an open till and confirm. Reloading the browser page is not enough. **Reload Data** downloads all data again, so finish open orders first. To stop using a reason, archive it.
 
 ## For the person at the till
 
-You need the same rights as in standard Odoo: POS administrator, or Invoicing. With employee logins the employee also needs the manager role. Without these rights you do not see **Cash In/Out**.
+You need the same rights as in standard Odoo: POS administrator, or Invoicing. With employee logins the employee also needs cashier or manager level access. Without these rights you do not see **Cash In/Out**.
 
-1. Open the till menu and press **Cash In/Out**.
+1. Open the till menu and press the **Cash In/Out** tile.
 2. Choose **Cash In** or **Cash Out**.
 3. Enter the amount.
 4. Tap the reason.

@@ -1,10 +1,10 @@
 # POS Cash Reasons: requirements
 
-Odoo 19, Community and Enterprise. Module `dnw_pos_cash_reason`.
+Odoo 20, Community and Enterprise. Module `dnw_pos_cash_reason`.
 
 ## Background
 
-A shop takes money out of the drawer to bring it to the bank or to buy small things. It also puts money in, for example change. In standard Odoo 19 the person at the till types a free text, and the money is booked to the suspense account. Later somebody sorts every line by hand.
+A shop takes money out of the drawer to bring it to the bank or to buy small things. It also puts money in, for example change. In standard Odoo 20 the person at the till types a free text, and the money is booked to the suspense account. Later somebody sorts every line by hand.
 
 **Goal:** the person at the till picks a reason, the money is booked to the right account at once, and the owner sees the moves by reason.
 
@@ -15,7 +15,7 @@ A shop takes money out of the drawer to bring it to the bank or to buy small thi
 
 ## Gap
 
-| Need | Standard Odoo 19 | Module adds |
+| Need | Standard Odoo 20 | Module adds |
 |---|---|---|
 | Say why money moved | Free text | A list of reasons |
 | Book to the right account | Always the suspense account | The account of the reason |
@@ -53,7 +53,7 @@ Accept: picking a reason marks it, picking it again removes the mark, and switch
 Accept: with free text off, an amount and a text are not enough. Picking a reason turns **Confirm** on.
 
 **CSH-10 Closing** (must). Cash moves give no false difference at closing.
-Accept: opening 500, out 100, out 20, in 50, out 3 gives an expected amount of 427. Counting 427 gives difference 0. Counting 422 gives one difference line of -5, which is not in the report.
+Accept: opening 500, out 100, out 20, in 50, out 3 gives an expected amount of 427. Counting 427 gives difference 0. Counting 422 gives one difference line of -5, which is not in the report. Odoo 20 also books the opening amount as a line. It is not in the report either.
 
 **CSH-11 Report** (must). POS administrators see the cash moves as list and pivot, with filters Cash In, Cash Out and Date and grouping by reason, shop, cashier and date. They can read the journal entries of these moves and cannot change them.
 Accept: out 20, out 5 and in 50 give Parking -25 and Change money 50.
@@ -68,5 +68,5 @@ Accept: a move by the employee "Till Employee" shows that name.
 - A limit on amounts, or approval of a move.
 - Changing who may record cash moves.
 - Moves recorded before the installation.
-- Odoo 18 and Odoo 20.
+- Older Odoo versions.
 - **Note Required** and the free text setting on the server.

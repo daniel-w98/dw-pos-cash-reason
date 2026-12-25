@@ -22,7 +22,7 @@ Requirements: CSH-01, CSH-06
 
 ### FT-CSH-02 Open the till
 Requirements: CSH-08
-- Steps: open Harbor Shop with an opening amount of 500. Menu, **Cash In/Out**.
+- Steps: open Harbor Shop with an opening amount of 500. Menu, **Cash In/Out** tile.
 - Expected: for Cash Out: Bank drop, Parking and fuel, Shop supplies. For Cash In: Change money, Owner adds cash.
 
 ### FT-CSH-03 Note required
@@ -52,12 +52,12 @@ Requirements: CSH-11, CSH-12
 
 ### FT-CSH-08 Free text off
 Requirements: CSH-09
-- Steps: in the settings of Harbor Shop untick **Cash moves without reason**. In the till menu press **Reload Data**. Cash Out, amount 5, type a text. Look at **Confirm**. Tap Shop supplies. Then tick the setting again.
+- Steps: in the settings of Harbor Shop untick **Cash moves without reason**. In the till menu press **Reload Data** and confirm. Cash Out, amount 5, type a text. Look at **Confirm**. Tap Shop supplies. Then tick the setting again.
 - Expected: **Confirm** is off with only a text, and on after tapping the reason.
 
 ### FT-CSH-09 Reason for one shop, archived reason
 Requirements: CSH-01
-- Steps: make a second shop. Set **Shops** of Shop supplies to it. Archive Owner adds cash. In the till menu of Harbor Shop press **Reload Data**.
+- Steps: make a second shop. Set **Shops** of Shop supplies to it. Archive Owner adds cash. In the till menu of Harbor Shop press **Reload Data** and confirm.
 - Expected: neither reason is shown. Set them back afterwards.
 
 ### FT-CSH-10 Closing the register

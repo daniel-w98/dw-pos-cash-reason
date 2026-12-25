@@ -1,53 +1,49 @@
-# POS Cash Reasons: test report for Odoo 19
+# POS Cash Reasons: test report for Odoo 20
 
-Date: 25 December 2026. Odoo 19.0, Community and Enterprise. Module version 19.0.1.1.0.
+Date: 25 December 2026. Odoo 20.0, Community and Enterprise. Module version 20.0.1.1.0.
 
-**Result: no functional bug is open.**
+**Result: all automatic tests pass.**
 
 ## Automatic tests
 
-| Database | Tests | Failed | Skipped |
-|---|---|---|---|
-| Community, with employee logins (`pos_hr`) | 40 | 0 | 1 |
-| Enterprise, with employee logins (`pos_hr`) | 40 | 0 | 1 |
-| Only Point of Sale and employee logins | 40 | 0 | 1 |
+Every run is a new database: install, then the module tests.
 
-The skipped test is the till tour. It needs Chrome and the Python package `websocket-client`, which our test server does not have. We did its steps on the real till instead.
+| Database | Tests | Result |
+|---|---|---|
+| Community | 42 | 0 failures |
+| Community, with employee logins (`pos_hr`) | 42 | 0 failures |
+| Community, many apps | 42 | 0 failures |
+| Enterprise, many apps | 42 | 0 failures |
+
+The till tour `dnw_pos_cash_reason_tour` passes on Odoo 20 Enterprise. It was started in a browser on the demo company, because the test image has no `websocket-client`. In the runs above it is skipped.
 
 ## Screens
 
-Tested on the real till with browser scripts, pictures checked.
-
 | Case | Community | Enterprise |
 |---|---|---|
-| Reason with a required note, cash in with a reason, free text without a reason | Pass | Pass |
-| Cash out while the till is offline, sent when it is online again | Pass | Pass |
-| Phone width of 390 px, also a very long reason name | Pass | Pass |
+| Cash out with a required note | No errors | No errors |
+| Cash in with a reason | No errors | No errors |
+| Free text allowed and forbidden by the shop setting | No errors | No errors |
+| Cash move made without connection arrives once, with its reason, after reconnecting | No errors | No errors |
+| Phone width, also a very long reason name | Pass | Pass |
 | An amount that rounds to zero is refused | Pass | Pass |
 | A changed reason shows after **Reload Data** | Pass | Pass |
 | Pressing **Confirm** twice makes one move | Pass | Pass |
 | A reason of another shop is not shown | Pass | Pass |
 | Odoo's **Details** window: list and delete a move | Pass | Pass |
 | Closing the register: expected cash is right, no false difference | Pass | Pass |
-| Free text switched off, zero, negative and wrong amounts, note of only spaces | Pass | Not run |
-| Reason archived or deleted before an offline move is sent: suspense account, name kept | Pass | Not run |
-| Menus, list, pivot, filters and grouping as POS administrator without Invoicing | Pass | Pass |
-| POS user and accountant without Point of Sale do not see the menus | Pass | Pass |
+| Menus, list, pivot, filters and grouping of the report | Pass | Pass |
+| Who sees the menus | Pass | Pass |
+| Employee login on the till: the move shows that employee as cashier | Pass | Pass |
 
-## Access
+## Install, update and uninstall
 
-- A POS administrator without Invoicing can read only the entries of cash in and out, and cannot change them. Setting an account was refused in every way we tried, also by import.
-- A POS user cannot change reasons, see their account or record cash moves.
-- Reasons, shops and accounts of another company are refused.
-
-## Points found, not changed
-
-- An open till keeps its data until **Reload Data** or until it is opened from the back office. This is how Odoo 19 works.
-- Free text with a negative amount is passed to Odoo, which accepts it, as without the module.
+On Community: installed alone, updated, uninstalled and installed again without errors. A comparison of tables, fields, views, menus and scheduled actions before and after showed no leftovers.
 
 ## Not tested
 
-- Employee logins on the till screen. They were tested on the server.
 - A real phone or tablet, a receipt printer.
-- The report screen with two currencies. A cash journal in another currency was tested on the server.
+- The report screen with two currencies.
 - Matching a bank drop with a bank statement.
+- Speed.
+- Upgrade from Odoo 19 to Odoo 20 of a database with data.

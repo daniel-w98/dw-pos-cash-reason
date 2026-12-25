@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_dnw_pos_cash_reason_user,dnw.pos.cash.reason user,dnw.pos.cash.reason,point_of_sale.group_pos_user,r,
+access_dnw_pos_cash_reason_manager,dnw.pos.cash.reason manager,dnw.pos.cash.reason,point_of_sale.group_pos_manager,crud,
+dnw_cash_move_entry_pos_manager_rule,POS manager: read entries of cash in and out,account.move,point_of_sale.group_pos_manager,r,"[('statement_line_id.dnw_is_cash_move', '=', True)]"
+dnw_pos_cash_reason_company_rule,POS cash reason: own companies,dnw.pos.cash.reason,,crud,"[('company_id', 'in', company_ids)]"

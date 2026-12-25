@@ -57,10 +57,11 @@ class TestCashReason(DnwCashReasonCommon):
 
     def test_amount_zero_or_below(self):
         session = self._open_session()
+        before = session.bank_statement_line_ids
         for amount in (0.0, -50.0):
             with self.assertRaises(UserError):
                 self._move(session, 'out', amount, self.reason_out)
-        self.assertFalse(session.statement_line_ids)
+        self.assertEqual(session.bank_statement_line_ids, before)
 
     def test_note_is_not_refused_by_server(self):
         self.reason_out.note_required = True
@@ -276,10 +277,8 @@ class TestCashReason(DnwCashReasonCommon):
     # Closing
 
     def _close(self, session, counted):
-        session.post_closing_cash_details(counted)
-        session.update_closing_control_state_session('')
-        result = session.close_session_from_ui()
-        self.assertTrue(result['successful'], result)
+        result = session.close_session_from_ui({self.cash_method.id: counted})
+        self.assertTrue(result['status'], result)
         self.assertEqual(session.state, 'closed')
 
     def _moves_then_close(self, missing):
@@ -294,15 +293,17 @@ class TestCashReason(DnwCashReasonCommon):
 
     def test_closing_without_difference(self):
         session = self._moves_then_close(0.0)
-        self.assertEqual(session.cash_register_difference, 0.0)
-        self.assertEqual(len(session.statement_line_ids), 4)
+        self.assertEqual(session.bank_statement_id.balance_end, 427.0)
+        # the first line is the opening amount
+        self.assertEqual(session.bank_statement_line_ids.sorted('id').mapped('amount'), [500.0, -100.0, -20.0, 50.0, -3.0])
 
     def test_closing_with_five_missing(self):
         session = self._moves_then_close(5.0)
-        difference = session.statement_line_ids.filtered(lambda l: not l.dnw_is_cash_move)
-        self.assertEqual(difference.amount, -5.0)
+        difference = session.bank_statement_line_ids.filtered(lambda l: not l.dnw_is_cash_move).sorted('id')
+        # Odoo 20 also books the opening amount as a line
+        self.assertEqual(difference.mapped('amount'), [500.0, -5.0])
         # The closing line is not a cash move of the report.
-        self.assertFalse(difference.dnw_cashier_name)
+        self.assertFalse(any(difference.mapped('dnw_cashier_name')))
 
     # Settings, till data, report
 
@@ -318,12 +319,11 @@ class TestCashReason(DnwCashReasonCommon):
                                      config_ids=[Command.set(self.config_b.ids)])
         session = self._open_session()
         session = session.with_user(self.cashier)
-        loaded = session.load_data([])
-        self.assertTrue(loaded['pos.config'][0]['dnw_allow_free_reason'])
-        data = loaded['dnw.pos.cash.reason']
+        loaded = session.load_data({})
+        self.assertTrue(loaded['pos.config']['records'][0]['dnw_allow_free_reason'])
+        data = loaded['dnw.pos.cash.reason']['records']
         self.assertEqual({r['name'] for r in data}, {'Parking', 'Change money'})
         self.assertNotIn('account_id', data[0])
-        self.assertIn('dnw.pos.cash.reason', session.load_data_params())
         self.reason_in.active = False
         removed = session.filter_local_data(
             {'dnw.pos.cash.reason': (self.reason_out + self.reason_in + shop_b).ids})
@@ -390,6 +390,8 @@ class TestCashReason(DnwCashReasonCommon):
         self.config.module_pos_hr = True
         employee = self.env['hr.employee'].sudo().create({
             'name': 'Till Employee', 'company_id': self.company.id})
+        # Odoo's own pos_hr needs accounting rights to write the employee
+        self.manager.group_ids += self.env.ref('account.group_account_user') + self.env.ref('account.group_account_invoice')
         line = self._move(self._open_session(), 'out', 20.0, self.reason_out,
                           note='n', employee_id=employee.id)
         self.assertEqual(line.employee_id, employee)

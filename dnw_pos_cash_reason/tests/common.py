@@ -18,7 +18,7 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
             'profit_account_id': cls.company_data['default_account_revenue'].id,
         })
         cls.cash_method = cls.env['pos.payment.method'].create({
-            'name': 'Till Cash', 'journal_id': cls.cash_journal.id,
+            'name': 'Till Cash', 'type': 'cash', 'journal_id': cls.cash_journal.id,
             'company_id': cls.company.id,
         })
         cls.config = cls.env['pos.config'].create({
@@ -56,13 +56,15 @@ class DnwCashReasonCommon(AccountTestInvoicingCommon):
     def _move(self, session, move_type, amount, reason=None, note='', user=None,
               name=None, **extras):
         """Record a cash move as the till does and return the new line."""
-        extras = {'translatedType': move_type, **extras}
         if reason is not None:
-            extras.update(dnw_reason_id=reason.id, dnw_reason_name=name, dnw_note=note)
-        before = session.sudo().statement_line_ids
+            session = session.with_context(dnw_cash_reason={'id': reason.id, 'name': name})
+        before = session.sudo().bank_statement_line_ids
+        # a request of the till starts without cached lines
+        self.env.flush_all()
+        self.env.invalidate_all()
         session.with_user(user or self.manager).try_cash_in_out(
-            move_type, amount, note, (user or self.manager).partner_id.id, extras)
-        return session.sudo().statement_line_ids - before
+            move_type, amount, note, (user or self.manager).partner_id.id, **extras)
+        return session.sudo().bank_statement_line_ids - before
 
     def _counterpart(self, line):
         return line.move_id.line_ids.filtered(
