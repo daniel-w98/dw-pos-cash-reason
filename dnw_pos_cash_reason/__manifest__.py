@@ -2,7 +2,7 @@
     'name': 'POS Cash Reasons',
     'version': '18.0.1.1.0',
     'category': 'Sales/Point of Sale',
-    'summary': 'Pick a reason for cash in and out and book it to the right account',
+    'summary': 'Cash in out with a cash out reason: pick a reason for cash in and out and book it to the right account',
     'description': """
 Define reasons for cash in and out, each with a direction, shops and an account.
 The person at the till picks a reason and Odoo books the money to its account
