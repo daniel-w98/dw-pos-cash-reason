@@ -1,40 +1,40 @@
-<section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; background-color:#fbfbfc; padding:24px 16px">
-<img src="icon.png" alt="DW icon" width="64" height="64" style="width:64px; height:64px; margin-bottom:12px"/>
-<h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; line-height:1.15; color:#141821; margin:0 0 8px 0">POS Cash Reasons</h1>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">Pick a reason for cash in and out at the till, and Odoo books the money to the right account.</p>
-<p style="margin:0 0 8px 0"><span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 18</span>
-<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
-<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span>
+<section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; padding:24px 16px">
+<img src="icon.png" alt="DW icon" width="64" height="64" style="margin-bottom:12px"/>
+<h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; color:#141821; margin:0 0 8px 0">POS Cash Reasons</h1>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">Pick a reason for cash in and out at the till, and Odoo books the money to the right account.</p>
+<p style="margin:0 0 8px 0"><span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 18</span>
+<span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
+<span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span>
 </p>
-<img src="01_till_ee.png" alt="Enterprise: the cash window of the till with reason buttons and a note" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Money leaves the drawer</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Someone brings cash to the bank, or pays for parking. Odoo asks for a free text.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Everything lands on one account</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">In standard Odoo the money is booked to the suspense account. Somebody has to sort every line later.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Free texts are hard to add up</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Each person writes in a different way, so there is no total per reason.</p>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">1. Make your reasons</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Under Point of Sale &gt; Configuration &gt; Cash Reasons, give each reason a direction, an account, the shops and, if you want, a required note.</p>
-<img src="02_reasons_ce.png" alt="Community: list of cash reasons with direction, account and note required" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">2. Pick one at the till</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">In the Cash In/Out window, enter the amount, tap a reason and add a note.</p>
-<img src="01_till_ce.png" alt="Community: cash out with the reason Parking and fuel picked" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">3. See the totals</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Under Point of Sale &gt; Reporting &gt; Cash In and Out, see the moves by reason, shop, cashier and date, as a list or a pivot.</p>
-<img src="03_report_ce.png" alt="Community: list of cash moves with reason, shop, cashier and amount" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example with numbers</h2>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Harbor Shop, cash out of 35.00, reason Parking and fuel, note "Van to the market".</p>
-<table class="table table-bordered" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; width:100%; border:1px solid #d9dce3; margin:0 0 12px 0">
-<thead><tr><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4"></th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">35.00 is booked to</th></tr></thead>
+<img src="01_till_ee.png" alt="Enterprise: the cash window of the till with reason buttons and a note" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Money leaves the drawer</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Someone brings cash to the bank, or pays for parking. Odoo asks for a free text.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Everything lands on one account</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">In standard Odoo the money is booked to the suspense account. Somebody has to sort every line later.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Free texts are hard to add up</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Each person writes in a different way, so there is no total per reason.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">1. Make your reasons</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Under Point of Sale &gt; Configuration &gt; Cash Reasons, give each reason a direction, an account, the shops and, if you want, a required note.</p>
+<img src="02_reasons_ce.png" alt="Community: list of cash reasons with direction, account and note required" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">2. Pick one at the till</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">In the Cash In/Out window, enter the amount, tap a reason and add a note.</p>
+<img src="01_till_ce.png" alt="Community: cash out with the reason Parking and fuel picked" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">3. See the totals</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Under Point of Sale &gt; Reporting &gt; Cash In and Out, see the moves by reason, shop, cashier and date, as a list or a pivot.</p>
+<img src="03_report_ce.png" alt="Community: list of cash moves with reason, shop, cashier and amount" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example with numbers</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Harbor Shop, cash out of 35.00, reason Parking and fuel, note "Van to the market".</p>
+<table class="table table-bordered w-100" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; border:1px solid #d9dce3; margin:0 0 12px 0">
+<thead><tr><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px"></th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">35.00 is booked to</th></tr></thead>
 <tbody>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Standard Odoo</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Bank Suspense Account</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">With this module</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Fuel and Parking</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Standard Odoo</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Bank Suspense Account</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">With this module</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Fuel and Parking</td></tr>
 </tbody>
 </table>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">Reason buttons for Cash In and Cash Out, per shop.</li>
 <li style="margin-bottom:6px">A note that can be required per reason.</li>
 <li style="margin-bottom:6px">A setting per shop to stop cash moves without a reason.</li>
@@ -43,45 +43,45 @@
 <li style="margin-bottom:6px">A bank drop books to a transfer account, so you can match it with the bank deposit.</li>
 <li style="margin-bottom:6px">Only users with Invoicing rights can choose accounts. Customer, vendor, bank and suspense accounts are refused.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The till</h3>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">The till</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
-<img src="01_till_ce.png" alt="Community: the cash window" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="01_till_ce.png" alt="Community: the cash window" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
-<img src="01_till_ee.png" alt="Enterprise: the cash window" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="01_till_ee.png" alt="Enterprise: the cash window" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The reasons</h3>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">The reasons</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
-<img src="02_reasons_ce.png" alt="Community: the list of reasons" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="02_reasons_ce.png" alt="Community: the list of reasons" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
-<img src="02_reasons_ee.png" alt="Enterprise: the list of reasons" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="02_reasons_ee.png" alt="Enterprise: the list of reasons" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The report</h3>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">The report</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
-<img src="03_report_ce.png" alt="Community: the report" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="03_report_ce.png" alt="Community: the report" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
-<img src="03_report_ee.png" alt="Enterprise: the report" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="03_report_ee.png" alt="Enterprise: the report" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">On a phone</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community, on a narrow screen.</p>
-<img src="04_phone_ce.png" alt="Community: the cash window on a phone" class="img-fluid" style="width:100%; max-width:390px; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">On a phone</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community, on a narrow screen.</p>
+<img src="04_phone_ce.png" alt="Community: the cash window on a phone" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">It is for Odoo 18 only.</li>
 <li style="margin-bottom:6px">Without a reason, or with a reason that has no account, the money goes to the suspense account as in standard Odoo.</li>
 <li style="margin-bottom:6px">Who may record cash moves does not change: in Odoo 18 only a user with Invoicing rights.</li>
@@ -92,21 +92,20 @@
 <li style="margin-bottom:6px">A required note and the free text setting are checked on the till screen only.</li>
 <li style="margin-bottom:6px">Moves recorded before the installation are not in the report.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in three steps</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in three steps</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px"><strong>Install</strong> the module POS Cash Reasons.</li>
 <li style="margin-bottom:6px"><strong>Create</strong> your reasons and choose their accounts.</li>
 <li style="margin-bottom:6px"><strong>Open</strong> the till and press Cash In/Out.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Can my cashiers now take money out?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. The rights are the same as in standard Odoo.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Does a bank drop book the bank account?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. It books the cash side. Match the deposit on the bank statement as usual.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">What happens to a reason I no longer use?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Archive it. A used reason cannot be deleted.</p>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Made by Daniel Widjojo, danielwidjojo.dev. Odoo implementation, custom development and training, Odoo 12 to 19, Community and Enterprise.</p>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Can my cashiers now take money out?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">No. The rights are the same as in standard Odoo.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Does a bank drop book the bank account?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">No. It books the cash side. Match the deposit on the bank statement as usual.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">What happens to a reason I no longer use?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Archive it. A used reason cannot be deleted.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
 </section>
