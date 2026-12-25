@@ -28,7 +28,7 @@ instead of the suspense account. Includes a report by reason, shop and cashier.
             'dnw_pos_cash_reason/static/tests/tours/**/*',
         ],
     },
-    'images': ['static/description/cover.png', 'static/description/cover_screenshot.png'],
+    'images': ['static/description/cover.png'],
     'installable': True,
     'application': False,
 }
