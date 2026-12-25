@@ -8,7 +8,7 @@ Define reasons for cash in and out, each with a direction, shops and an account.
 The person at the till picks a reason and Odoo books the money to its account
 instead of the suspense account. Includes a report by reason, shop and cashier.
 """,
-    'author': 'Daniel Widjojo',
+    'author': 'Daniel Widjojo, danielwidjojo.dev',
     'website': 'https://danielwidjojo.dev',
     'support': 'hello@danielwidjojo.dev',
     'license': 'LGPL-3',
